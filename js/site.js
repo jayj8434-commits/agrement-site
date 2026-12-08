@@ -18,7 +18,7 @@ function header(active) {
   return `
   <div class="ann">
     <span>공장 직접 제작 · 사이즈 맞춤 가능</span>
-    <span>서울 공릉동 직영 매장 · 평일 10–19시 · 토 10–15시</span>
+    <span>서울 공릉동 직영 매장 · 평일 10–19시 · 토 10–15시 · 일요일 예약제</span>
     <span>산후조리원 · 숙박업 도매 문의 ${COMPANY.tel}</span>
   </div>
   <header class="hd" id="hd">
@@ -44,7 +44,6 @@ function header(active) {
       <a href="wholesale.html"${on('trade')}>도매 문의</a>
     </nav>
     <div class="hd-right">
-      <a class="hide-m" href="tel:${COMPANY.tel}">${COMPANY.tel}</a>
       <a href="${STORE.base}" target="_blank" rel="noopener">스토어 ↗</a>
     </div>
   </header>

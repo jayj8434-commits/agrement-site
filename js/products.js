@@ -36,7 +36,7 @@ const DUVET_DIMS = { S: '150×200', SS: '160×210', Q: '200×230', LK: '220×240
 const ADDON_FILL = [{ name: '솜부착', price: 80000, desc: '홑이불(이불커버)에 솜을 부착해 드립니다.' }];
 
 const CATEGORIES = [
-  { id: 'cover', name: '이불커버 · 세트' },
+  { id: 'cover', name: '이불 베개커버 세트' },
   { id: 'quilt', name: '차렵이불' },
   { id: 'filling', name: '이불솜 · 베개솜' },
   { id: 'pad', name: '침대패드' },
