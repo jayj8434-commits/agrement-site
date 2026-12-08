@@ -164,6 +164,8 @@ const PRODUCTS = [
     price: 140000,
     sale: 120000,
     sizes: ['S', 'SS', 'Q', 'LK'],
+    // 스마트스토어 옵션 캡처 (S 기준 + SS 1만 / Q 3만 / LK 5만, 2026-12-08)
+    sizePrices: { S: 120000, SS: 130000, Q: 150000, LK: 170000 },
     dims: DUVET_DIMS,
     shipping: '7만원 이상 무료배송 · 미만 시 3,000원',
     registered: '2021-09-02',
