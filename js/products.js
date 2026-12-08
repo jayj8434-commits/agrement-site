@@ -148,7 +148,7 @@ const PRODUCTS = [
     // 세트 구성 (사장님 확인 2026-12-08, 1번과 동일)
     setPillows: { S: 1, SS: 1, Q: 2, LK: 2 },
     dims: DUVET_DIMS,
-    shipping: '7만원 이상 무료배송 · 미만 시 3,000원',
+    shipping: '5만원 이상 무료배송 · 미만 시 3,000원',
     registered: '2021-03-11',
     photos: [1, 2, 3, 4, 5].map((n) => `images/cotton-80-${n}.jpg`),
     hover: 'images/cotton-80-3.jpg',
@@ -167,7 +167,7 @@ const PRODUCTS = [
     // 스마트스토어 옵션 캡처 (S 기준 + SS 1만 / Q 3만 / LK 5만, 2026-12-08)
     sizePrices: { S: 120000, SS: 130000, Q: 150000, LK: 170000 },
     dims: DUVET_DIMS,
-    shipping: '7만원 이상 무료배송 · 미만 시 3,000원',
+    shipping: '5만원 이상 무료배송 · 미만 시 3,000원',
     registered: '2021-09-02',
     photos: [1, 2, 3, 4, 5].map((n) => `images/micro-duvet-${n}.jpg`),
     hover: 'images/micro-duvet-3.jpg',
@@ -185,7 +185,7 @@ const PRODUCTS = [
     sizes: ['40×60', '50×70'],
     // 스마트스토어 옵션 캡처 (40×60 기준 + 50×70 2천, 2026-12-08)
     sizePrices: { '40×60': 18000, '50×70': 20000 },
-    shipping: '7만원 이상 무료배송 · 미만 시 3,000원',
+    shipping: '5만원 이상 무료배송 · 미만 시 3,000원',
     registered: '2020-12-31',
     photos: [1, 2, 3, 4, 5, 6].map((n) => `images/micro-pillow-${n}.jpg`),
     hover: 'images/micro-pillow-6.jpg',
@@ -206,7 +206,7 @@ const PRODUCTS = [
       ['K', '160×210'], ['K', '170×210'], ['K', '180×210'], ['K', '190×210'], ['K', '200×210'],
     ],
     dimsNote: '크기 (가로×세로, cm) · K는 가로 160~200cm 중 고르실 수 있습니다.',
-    shipping: '7만원 이상 무료배송 · 미만 시 3,000원',
+    shipping: '5만원 이상 무료배송 · 미만 시 3,000원',
     registered: '2020-08-23',
     photos: [1, 2, 3, 4, 5].map((n) => `images/pad-8mm-${n}.jpg`),
     hover: 'images/pad-8mm-4.jpg',
@@ -214,7 +214,7 @@ const PRODUCTS = [
   },
 
   /* ---- 사진 대기 중 (제품사진 폴더에 사진을 넣으면 추가) ---- */
-  { id: 'pillowcase', no: '5076009437', cat: 'pillow', name: '베개커버', fullName: '아그레망 벼개커버 베개커버 5070 4060', price: 20000, sale: 20000, sizes: ['50×70', '40×60'], shipping: '7만원 이상 무료배송 · 미만 시 3,000원', registered: '2020-08-23', photos: [] },
+  { id: 'pillowcase', no: '5076009437', cat: 'pillow', name: '베개커버', fullName: '아그레망 벼개커버 베개커버 5070 4060', price: 20000, sale: 20000, sizes: ['50×70', '40×60'], shipping: '5만원 이상 무료배송 · 미만 시 3,000원', registered: '2020-08-23', photos: [] },
   // 라지킹 80수 침대패드(5076043353)는 판매중지(스마트스토어 '전시중지')라 제외 — 사장님 확인 2026-12-08
 ];
 
