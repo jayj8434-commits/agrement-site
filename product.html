@@ -76,7 +76,7 @@
           <summary>상세 정보</summary>
           <div class="acc-body"><dl class="dl">
             <dt>소재</dt><dd>${p.material || '-'}</dd>
-            <dt>사이즈</dt><dd>${sizeRows.map(([s, d]) => [s, d, priceOf(s)].filter(Boolean).join(' · ')).join('<br>')}<br><small>그 외 사이즈 맞춤 제작 가능</small></dd>
+            <dt>${sp ? '사이즈 및 가격' : '사이즈'}</dt><dd>${sizeRows.map(([s, d]) => [s, d, priceOf(s)].filter(Boolean).join(' · ')).join('<br>')}<br><small>그 외 사이즈 맞춤 제작 가능</small></dd>
             <dt>제작</dt><dd>아그레망 공장 직접 제작</dd>
             <dt>분류</dt><dd>${catName}</dd>
             ${p.addons ? `<dt>추가 옵션</dt><dd>${p.addons.map((a) => `${a.name} +${won(a.price)}${a.warn ? `<br><small>${a.warn}</small>` : ''}`).join('<br>')}</dd>` : ''}
