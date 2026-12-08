@@ -138,10 +138,12 @@ const PRODUCTS = [
     fullName: '아그레망 면100% 80수 호텔침구 산후조리원 이불커버 베개커버 세트 싱글 퀸 라지킹',
     material: '면 100% · 80수',
     price: 150000,
-    sale: 130000,
-    sizes: ['S', 'Q', 'LK'],
+    sale: 100000, // S 가격 (스토어 변경 2026-12-08)
+    sizes: ['S', 'SS', 'Q', 'LK'],
+    // 사이즈별 가격: 스마트스토어 옵션 캡처 (S 10만 기준 + SS 2만 / Q 4만 / LK 6만, 2026-12-08)
+    sizePrices: { S: 100000, SS: 120000, Q: 140000, LK: 160000 },
     // 세트 구성 (사장님 확인 2026-12-08, 1번과 동일)
-    setPillows: { S: 1, Q: 2, LK: 2 },
+    setPillows: { S: 1, SS: 1, Q: 2, LK: 2 },
     dims: DUVET_DIMS,
     shipping: '7만원 이상 무료배송 · 미만 시 3,000원',
     registered: '2021-03-11',
