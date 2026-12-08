@@ -100,6 +100,9 @@ const PRODUCTS = [
     price: 180000,
     sale: 160000,
     sizes: ['SS', 'Q'],
+    // 스마트스토어 옵션 캡처 (SS 기준 + Q 2만, 2026-12-08)
+    sizePrices: { SS: 160000, Q: 180000 },
+    dims: { SS: '160×210', Q: '200×230' },
     shipping: '무료배송',
     registered: '2024-08-17',
     photos: [1, 2, 3, 4, 5, 6, 7].map((n) => `images/tencel-quilt-${n}.jpg`),
