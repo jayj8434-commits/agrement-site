@@ -50,7 +50,7 @@ const PRODUCTS = [
     cat: 'cover',
     // 텐셀 홑이불만: 쌍침 두 줄 마감이 솜부착 시 없어짐 (사장님 확인 2026-12-08)
     addons: [{ ...ADDON_FILL[0], warn: '텐셀 이불커버의 쌍침 두 줄 마감은 솜부착 시 없어집니다.' }],
-    name: '텐셀 100% 워싱 이불커버 세트',
+    name: '텐셀 100% 워싱 이불 베개커버 세트',
     fullName: '아그레망 텐셀 100% 워싱 이불커버 베개커버 세트 사계절 호텔침구 싱글 슈퍼싱글 퀸 킹',
     material: '텐셀 100%',
     price: 220000,
@@ -72,7 +72,7 @@ const PRODUCTS = [
     no: '13893515653',
     cat: 'cover',
     addons: ADDON_FILL,
-    name: '순면 워싱 이불커버 세트 피치핑크',
+    name: '순면 워싱 이불 베개커버 세트 피치핑크',
     fullName: '아그레망 순면 워싱 이불커버 세트 베개커버 포함 면100 슈퍼싱글 퀸 라지킹 피치핑크',
     material: '면 100%',
     price: 100000,
@@ -88,7 +88,7 @@ const PRODUCTS = [
     // cotton-peach-2.jpg는 344px 저해상도라 제외
     photos: [1, 3, 4, 5, 6, 7, 8].map((n) => `images/cotton-peach-${n}.jpg`),
     hover: 'images/cotton-peach-3.jpg',
-    intro: '면 100% 원단을 워싱 가공한 이불커버 세트입니다. 베개커버가 함께 들어 있습니다.',
+    intro: '면 100% 원단을 워싱 가공한 이불 베개커버 세트입니다.',
   },
   {
     id: 'tencel-quilt',
@@ -112,7 +112,7 @@ const PRODUCTS = [
     no: '13921035818',
     cat: 'cover',
     addons: ADDON_FILL,
-    name: '순면 블루 스트라이프 이불커버 세트',
+    name: '순면 블루 스트라이프 이불 베개커버 세트',
     fullName: '아그레망 순면 블루 스트라이프 이불커버 세트 워싱 사계절 호텔침구 국내제작 퀸 킹',
     material: '순면',
     price: 100000,
@@ -127,7 +127,7 @@ const PRODUCTS = [
     registered: '2026-12-03',
     photos: [1, 2, 3, 4, 5].map((n) => `images/cotton-stripe-${n}.jpg`),
     hover: 'images/cotton-stripe-3.jpg',
-    intro: '순면 원단에 블루 스트라이프를 넣고 워싱 가공한 이불커버 세트입니다. 국내에서 제작했습니다.',
+    intro: '순면 원단에 블루 스트라이프를 넣고 워싱 가공한 이불 베개커버 세트입니다. 국내에서 제작했습니다.',
   },
   {
     id: 'cotton-80',
