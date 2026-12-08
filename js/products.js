@@ -182,7 +182,9 @@ const PRODUCTS = [
     material: '마이크로화이바',
     price: 20000,
     sale: 18000,
-    sizes: ['50×70', '40×60'],
+    sizes: ['40×60', '50×70'],
+    // 스마트스토어 옵션 캡처 (40×60 기준 + 50×70 2천, 2026-12-08)
+    sizePrices: { '40×60': 18000, '50×70': 20000 },
     shipping: '7만원 이상 무료배송 · 미만 시 3,000원',
     registered: '2020-12-31',
     photos: [1, 2, 3, 4, 5, 6].map((n) => `images/micro-pillow-${n}.jpg`),
