@@ -42,7 +42,7 @@
       <p class="note" id="brn-msg">도매 상담은 사업자만 가능합니다. 사업자등록번호를 확인한 뒤 상담이 진행됩니다.</p>
       <label>예상 수량 · 문의 내용<textarea name="msg" required></textarea></label>
       <label class="agree"><input type="checkbox" name="agree" required><span>상담을 위해 업체명 · 연락처 · 사업자등록번호를 수집하는 것에 동의합니다. <a class="u-link" href="privacy.html" target="_blank">개인정보처리방침</a></span></label>
-      <button class="btn" type="submit">사업자 확인 후 카카오톡으로 상담하기</button>
+      <button class="btn" type="submit" id="ws-btn">사업자 확인 후 상담 신청</button>
       <p class="note" id="form-msg"></p>
     </form>
   </section>
@@ -51,6 +51,7 @@
 <script src="js/products.js"></script>
 <script src="js/site.js"></script>
 <script>
+  if (COMPANY.kakaoChat) document.getElementById('ws-btn').textContent = '사업자 확인 후 카카오톡으로 상담하기';
   const brnEl = document.getElementById('brn');
   const brnMsg = document.getElementById('brn-msg');
   const formMsg = document.getElementById('form-msg');
