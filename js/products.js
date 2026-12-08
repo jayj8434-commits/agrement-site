@@ -18,6 +18,8 @@ const COMPANY = {
   slogan: '자연 그대로의 순수함, 정직한 만듦새.',
   tel: '02-971-8434',
   email: 'jay1450@naver.com',
+  // 카카오톡 채널 1:1 채팅 주소 (예: 'https://pf.kakao.com/_xxxxx/chat'). 비어 있으면 전화 안내로 대체
+  kakaoChat: '',
   address: '서울 노원구 동일로173가길 68 1층',
   subway: '태릉입구역(6·7호선) 3번 출구 도보 8분',
   hours: [

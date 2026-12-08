@@ -21,28 +21,29 @@
         <div><strong>산후조리원</strong><p>전국 50곳 이상의 산후조리원에 침구를 직접 납품하고 있습니다.</p></div>
         <div><strong>호텔 · 숙박업</strong><p>호텔과 에어비앤비 등 숙박업소에 호텔식 침구를 공급합니다.</p></div>
         <div><strong>공장 직접 제작 · 사이즈 맞춤</strong><p>모든 제품을 공장에서 직접 만들기 때문에 침대와 매트리스 규격에 맞춘 사이즈 제작이 가능합니다.</p></div>
-        <div><strong>상담 방법</strong><p>전화 <a class="u-link" href="tel:02-971-8434">02-971-8434</a><br>이메일 <a class="u-link" href="mailto:jay1450@naver.com">jay1450@naver.com</a></p></div>
+        <div><strong>상담 방법</strong><p>사업자 확인 후 카카오톡 상담 또는 전화 <a class="u-link" href="tel:02-971-8434">02-971-8434</a><br>이메일 <a class="u-link" href="mailto:jay1450@naver.com">jay1450@naver.com</a></p></div>
         <div><strong>매장 방문</strong><p>서울 공릉동 매장에서 원단과 제품을 직접 보실 수 있습니다. <a class="u-link" href="about.html#store">매장 안내</a></p></div>
       </div>
     </div>
 
-    <form class="form" id="form">
+    <form class="form" id="form" novalidate>
       <div class="row">
-        <label>업체명<input name="biz" required></label>
-        <label>담당자 성함<input name="name" required></label>
+        <label>업체명<input name="biz" required autocomplete="organization"></label>
+        <label>연락처<input name="phone" type="tel" required autocomplete="tel" placeholder="010-0000-0000"></label>
       </div>
       <div class="row">
-        <label>연락처<input name="phone" type="tel" required></label>
         <label>업종
           <select name="type">
             <option>산후조리원</option><option>호텔</option><option>에어비앤비 · 펜션</option><option>기타</option>
           </select>
         </label>
+        <label>사업자등록번호<input name="brn" id="brn" inputmode="numeric" maxlength="12" required placeholder="000-00-00000"></label>
       </div>
-      <label>관심 제품<input name="item" id="item" placeholder="예: 이불 베개커버 세트 퀸 사이즈"></label>
-      <label>예상 수량 · 문의 내용<textarea name="msg"></textarea></label>
-      <button class="btn" type="submit">이메일로 문의 보내기</button>
-      <p class="note">버튼을 누르면 작성하신 내용이 담긴 이메일 창이 열립니다. 보내기를 누르셔야 전달됩니다.</p>
+      <p class="note" id="brn-msg">도매 상담은 사업자만 가능합니다. 사업자등록번호를 확인한 뒤 상담이 진행됩니다.</p>
+      <label>예상 수량 · 문의 내용<textarea name="msg" required></textarea></label>
+      <label class="agree"><input type="checkbox" name="agree" required><span>상담을 위해 업체명 · 연락처 · 사업자등록번호를 수집하는 것에 동의합니다. <a class="u-link" href="privacy.html" target="_blank">개인정보처리방침</a></span></label>
+      <button class="btn" type="submit">사업자 확인 후 카카오톡으로 상담하기</button>
+      <p class="note" id="form-msg"></p>
     </form>
   </section>
 </main>
@@ -50,12 +51,50 @@
 <script src="js/products.js"></script>
 <script src="js/site.js"></script>
 <script>
-  const item = qs('item'); if (item) document.getElementById('item').value = item;
-  document.getElementById('form').addEventListener('submit', (e) => {
+  const brnEl = document.getElementById('brn');
+  const brnMsg = document.getElementById('brn-msg');
+  const formMsg = document.getElementById('form-msg');
+  /* 사업자등록번호 형식·검증번호 확인 (국세청 규칙) */
+  function brnValid(v) {
+    const d = v.replace(/\D/g, '');
+    if (d.length !== 10 || /^(\d){9}$/.test(d)) return false;
+    const w = [1, 3, 7, 1, 3, 7, 1, 3, 5];
+    let sum = 0;
+    for (let i = 0; i < 9; i++) sum += Number(d[i]) * w[i];
+    sum += Math.floor((Number(d[8]) * 5) / 10);
+    return (10 - (sum % 10)) % 10 === Number(d[9]);
+  }
+  brnEl.addEventListener('input', () => {
+    const d = brnEl.value.replace(/\D/g, '').slice(0, 10);
+    brnEl.value = d.length > 5 ? `${d.slice(0, 3)}-${d.slice(3, 5)}-${d.slice(5)}` : d.length > 3 ? `${d.slice(0, 3)}-${d.slice(3)}` : d;
+    if (d.length === 10) {
+      const ok = brnValid(d);
+      brnMsg.textContent = ok ? '확인된 사업자등록번호 형식입니다.' : '올바른 사업자등록번호가 아닙니다. 다시 확인해 주세요.';
+      brnMsg.className = 'note ' + (ok ? 'ok' : 'warn');
+    }
+  });
+  document.getElementById('form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.target));
-    const body = `업체명: ${f.biz}\n담당자: ${f.name}\n연락처: ${f.phone}\n업종: ${f.type}\n관심 제품: ${f.item}\n\n${f.msg}`;
-    location.href = `mailto:${COMPANY.email}?subject=${encodeURIComponent(`[도매 문의] ${f.biz}`)}&body=${encodeURIComponent(body)}`;
+    if (!f.biz || !f.phone || !f.msg) { formMsg.textContent = '업체명, 연락처, 문의 내용을 입력해 주세요.'; formMsg.className = 'note warn'; return; }
+    if (!brnValid(f.brn || '')) { formMsg.textContent = '사업자등록번호가 확인되지 않아 상담을 진행할 수 없습니다.'; formMsg.className = 'note warn'; brnEl.focus(); return; }
+    if (!f.agree) { formMsg.textContent = '개인정보 수집에 동의해 주세요.'; formMsg.className = 'note warn'; return; }
+    const text = `[아그레망 도매 문의]
+업체명: ${f.biz}
+연락처: ${f.phone}
+업종: ${f.type}
+사업자등록번호: ${f.brn}
+
+${f.msg}`;
+    try { await navigator.clipboard.writeText(text); } catch (err) { /* 복사 실패 시에도 진행 */ }
+    if (COMPANY.kakaoChat) {
+      formMsg.innerHTML = '문의 내용이 복사되었습니다. 열리는 카카오톡 상담 창에 <b>붙여넣기</b>해서 보내 주세요.';
+      formMsg.className = 'note ok';
+      window.open(COMPANY.kakaoChat, '_blank', 'noopener');
+    } else {
+      formMsg.innerHTML = `문의 내용이 복사되었습니다. ${COMPANY.tel}로 전화 주시거나 문자로 붙여넣어 보내 주세요.`;
+      formMsg.className = 'note ok';
+    }
   });
   mount('trade');
 </script>
