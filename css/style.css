@@ -269,6 +269,7 @@ body.menu-open .mnav { display: block; }
 .note.warn::before { content: '※ '; }
 .addons > div { display: flex; justify-content: space-between; border: 1px solid var(--line); padding: 10px 14px; }
 .sizes small { display: block; font-size: 12px; color: var(--mute); margin-top: 2px; }
+.sizes small.sz-pr { color: var(--ink); font-size: 13px; margin-top: 4px; }
 .note { font-size: 12px; color: var(--mute); margin-top: 10px; }
 .pd-actions { margin-top: 28px; display: grid; gap: 8px; }
 .pd-meta { margin-top: 14px; display: flex; gap: 16px; color: var(--sub); font-size: 13px; }

@@ -110,6 +110,8 @@ const PRODUCTS = [
     price: 100000,
     sale: 90000, // S 가격 = 90,000원 (사장님 확인 2026-12-08)
     sizes: ['S', 'SS', 'Q', 'LK'],
+    // 사이즈별 가격 (사장님 확인 2026-12-08)
+    sizePrices: { S: 90000, SS: 100000, Q: 120000, LK: 140000 },
     dims: DUVET_DIMS,
     shipping: '무료배송',
     registered: '2026-12-03',
