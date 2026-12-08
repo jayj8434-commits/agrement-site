@@ -58,6 +58,8 @@ const PRODUCTS = [
     sizes: ['S', 'SS', 'Q', 'LK'],
     // 사이즈별 가격: 스마트스토어 옵션 캡처 (S 기준 + SS 1만 / Q 5만 / LK 10만, 사장님 확인 2026-12-08)
     sizePrices: { S: 200000, SS: 210000, Q: 250000, LK: 300000 },
+    // 세트 구성 (사장님 확인 2026-12-08, 1·2번과 동일)
+    setPillows: { S: 1, SS: 1, Q: 2, LK: 2 },
     dims: DUVET_DIMS,
     shipping: '무료배송',
     registered: '2024-08-17',
