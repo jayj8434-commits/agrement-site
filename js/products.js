@@ -1,0 +1,208 @@
+/* =========================================================
+   아그레망 제품 데이터
+   출처: 스마트스토어 상품목록 다운로드 (Product_20261208_202538.csv)
+   - price: 판매가, sale: 할인가 (CSV 그대로)
+   - sizes: 상품명에 적힌 사이즈 (사이즈별 가격은 CSV에 없음 → 구매 페이지에서 선택)
+   - photos가 빈 제품은 사이트에 표시되지 않음 (사진 넣으면 자동 노출)
+   ========================================================= */
+
+const STORE = {
+  // ⚠ 사장님 확인 필요: 상세페이지 스킬에 적힌 스토어 주소
+  base: 'https://smartstore.naver.com/agrementj',
+  productUrl: (no) => `https://smartstore.naver.com/agrementj/products/${no}`,
+};
+
+const COMPANY = {
+  name: '아그레망',
+  en: 'AGREMENT',
+  slogan: '자연 그대로의 순수함, 정직한 만듦새.',
+  tel: '02-971-8434',
+  email: 'jay1450@naver.com',
+  address: '서울 노원구 동일로173가길 68 1층',
+  subway: '태릉입구역(6·7호선) 3번 출구 도보 8분',
+  hours: [
+    ['평일', '10:00 – 19:00'],
+    ['토요일', '10:00 – 15:00'],
+    ['일요일', '예약제 운영'],
+  ],
+};
+
+/* 이불커버·이불솜 공통 크기 (가로×세로 cm) — 사장님 확인 2026-12-08
+   콩섬유 차렵이불·패드·베개솜·베개커버는 상품명에 적힌 사이즈 그대로라 해당 없음
+   '킹'으로 적혀 있던 사이즈는 라지킹(LK)으로 통일 — 사장님 확인 */
+const DUVET_DIMS = { S: '150×200', SS: '160×210', Q: '200×230', LK: '220×240' };
+
+/* 추가옵션 (스마트스토어와 동일) — 사장님 확인 2026-12-08: 이불커버(홑이불)에 솜부착 80,000원 */
+const ADDON_FILL = [{ name: '솜부착', price: 80000, desc: '홑이불(이불커버)에 솜을 부착해 드립니다.' }];
+
+const CATEGORIES = [
+  { id: 'cover', name: '이불커버 · 세트' },
+  { id: 'quilt', name: '차렵이불' },
+  { id: 'filling', name: '이불솜 · 베개솜' },
+  { id: 'pad', name: '침대패드' },
+  { id: 'pillow', name: '베개커버' },
+];
+
+const PRODUCTS = [
+  {
+    id: 'tencel-cover',
+    no: '10752367230',
+    cat: 'cover',
+    // 텐셀 홑이불만: 쌍침 두 줄 마감이 솜부착 시 없어짐 (사장님 확인 2026-12-08)
+    addons: [{ ...ADDON_FILL[0], warn: '텐셀 이불커버의 쌍침 두 줄 마감은 솜부착 시 없어집니다.' }],
+    name: '텐셀 100% 워싱 이불커버 세트',
+    fullName: '아그레망 텐셀 100% 워싱 이불커버 베개커버 세트 사계절 호텔침구 싱글 슈퍼싱글 퀸 킹',
+    material: '텐셀 100%',
+    price: 220000,
+    sale: 200000,
+    sizes: ['S', 'SS', 'Q', 'LK'],
+    dims: DUVET_DIMS,
+    shipping: '무료배송',
+    registered: '2024-08-17',
+    photos: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `images/tencel-cover-${n}.jpg`),
+    hover: 'images/tencel-cover-6.jpg',
+    intro: '텐셀 100% 원단을 워싱 가공한 이불커버·베개커버 세트입니다. 사계절 쓰는 호텔식 침구입니다.',
+  },
+  {
+    id: 'cotton-peach',
+    no: '13893515653',
+    cat: 'cover',
+    addons: ADDON_FILL,
+    name: '순면 워싱 이불커버 세트 피치핑크',
+    fullName: '아그레망 순면 워싱 이불커버 세트 베개커버 포함 면100 슈퍼싱글 퀸 라지킹 피치핑크',
+    material: '면 100%',
+    price: 100000,
+    sale: 90000,
+    sizes: ['S', 'SS', 'Q', 'LK'], // 싱글: 사장님 요청으로 추가(2026-12-08), 싱글 90,000원
+    dims: DUVET_DIMS,
+    shipping: '무료배송',
+    registered: '2026-11-24',
+    // cotton-peach-2.jpg는 344px 저해상도라 제외
+    photos: [1, 3, 4, 5, 6, 7, 8].map((n) => `images/cotton-peach-${n}.jpg`),
+    hover: 'images/cotton-peach-3.jpg',
+    intro: '면 100% 원단을 워싱 가공한 이불커버 세트입니다. 베개커버가 함께 들어 있습니다.',
+  },
+  {
+    id: 'tencel-quilt',
+    no: '10752377693',
+    cat: 'quilt',
+    name: '텐셀 100% 콩섬유 차렵이불',
+    fullName: '아그레망 텐셀 100% 콩섬유 차렵이불 사계절 얇은 여름이불 슈퍼싱글 퀸 SS Q',
+    material: '텐셀 100% · 콩섬유',
+    price: 180000,
+    sale: 160000,
+    sizes: ['SS', 'Q'],
+    shipping: '무료배송',
+    registered: '2024-08-17',
+    photos: [1, 2, 3, 4, 5, 6, 7].map((n) => `images/tencel-quilt-${n}.jpg`),
+    hover: 'images/tencel-quilt-3.jpg',
+    intro: '텐셀 100%와 콩섬유로 만든 얇은 차렵이불입니다. 사계절 차렵이불, 얇은 여름이불로 쓸 수 있습니다.',
+  },
+
+  {
+    id: 'cotton-stripe',
+    no: '13921035818',
+    cat: 'cover',
+    addons: ADDON_FILL,
+    name: '순면 블루 스트라이프 이불커버 세트',
+    fullName: '아그레망 순면 블루 스트라이프 이불커버 세트 워싱 사계절 호텔침구 국내제작 퀸 킹',
+    material: '순면',
+    price: 100000,
+    sale: 90000, // S 가격 = 90,000원 (사장님 확인 2026-12-08)
+    sizes: ['S', 'SS', 'Q', 'LK'],
+    dims: DUVET_DIMS,
+    shipping: '무료배송',
+    registered: '2026-12-03',
+    photos: [1, 2, 3, 4, 5].map((n) => `images/cotton-stripe-${n}.jpg`),
+    hover: 'images/cotton-stripe-3.jpg',
+    intro: '순면 원단에 블루 스트라이프를 넣고 워싱 가공한 이불커버 세트입니다. 국내에서 제작했습니다.',
+  },
+  {
+    id: 'cotton-80',
+    no: '5447615953',
+    cat: 'cover',
+    addons: ADDON_FILL,
+    name: '면 100% 80수 이불커버 세트',
+    fullName: '아그레망 면100% 80수 호텔침구 산후조리원 이불커버 베개커버 세트 싱글 퀸 라지킹',
+    material: '면 100% · 80수',
+    price: 150000,
+    sale: 130000,
+    sizes: ['S', 'Q', 'LK'],
+    dims: DUVET_DIMS,
+    shipping: '조건부 무료배송 · 기본 3,000원',
+    registered: '2021-03-11',
+    photos: [1, 2, 3, 4, 5].map((n) => `images/cotton-80-${n}.jpg`),
+    hover: 'images/cotton-80-3.jpg',
+    intro: '면 100% 80수 원단으로 만든 화이트 이불커버·베개커버 세트입니다. 호텔식 침구로 쓰입니다.',
+  },
+  {
+    id: 'micro-duvet',
+    no: '5833513680',
+    cat: 'filling',
+    name: '마이크로화이바 이불솜',
+    fullName: '아그레망 마이크로화이바 이불솜 호텔식 이불속통 물세탁 싱글 슈퍼싱글 퀸 킹',
+    material: '마이크로화이바',
+    price: 140000,
+    sale: 120000,
+    sizes: ['S', 'SS', 'Q', 'LK'],
+    dims: DUVET_DIMS,
+    shipping: '조건부 무료배송 · 기본 3,000원',
+    registered: '2021-09-02',
+    photos: [1, 2, 3, 4, 5].map((n) => `images/micro-duvet-${n}.jpg`),
+    hover: 'images/micro-duvet-3.jpg',
+    intro: '호텔식 마이크로화이바 이불솜(이불속통)입니다. 물세탁할 수 있습니다.',
+  },
+  {
+    id: 'micro-pillow',
+    no: '5306306572',
+    cat: 'filling',
+    name: '마이크로화이바 베개솜',
+    fullName: '아그레망 마이크로화이바 베개솜 호텔식 베개속 물세탁 50x70 40x60',
+    material: '마이크로화이바',
+    price: 20000,
+    sale: 18000,
+    sizes: ['50×70', '40×60'],
+    shipping: '조건부 무료배송 · 기본 3,000원',
+    registered: '2020-12-31',
+    photos: [1, 2, 3, 4, 5, 6].map((n) => `images/micro-pillow-${n}.jpg`),
+    hover: 'images/micro-pillow-6.jpg',
+    intro: '호텔식 마이크로화이바 베개솜(베개속)입니다. 물세탁할 수 있습니다.',
+  },
+  {
+    id: 'pad-8mm',
+    no: '5076017342',
+    cat: 'pad',
+    name: '8mm 누빔 침대패드 화이트',
+    fullName: '아그레망 산후조리원 8mm 누빔 침대패드 화이트 고무밴딩 모션베드 맞춤 SS Q K LK',
+    price: 90000,
+    sale: 70000,
+    // 패드 크기 (사장님 확인 2026-12-08): K는 가로 160~200 중 선택, 세로 모두 210
+    sizes: ['S', 'SS', 'Q', 'K'],
+    sizeList: [
+      ['S', '100×210'], ['SS', '110×210'], ['Q', '150×210'],
+      ['K', '160×210'], ['K', '170×210'], ['K', '180×210'], ['K', '190×210'], ['K', '200×210'],
+    ],
+    dimsNote: '크기 (가로×세로, cm) · K는 가로 160~200cm 중 고르실 수 있습니다.',
+    shipping: '조건부 무료배송 · 기본 3,000원',
+    registered: '2020-08-23',
+    photos: [1, 2, 3, 4, 5].map((n) => `images/pad-8mm-${n}.jpg`),
+    hover: 'images/pad-8mm-4.jpg',
+    intro: '8mm 두께로 누빈 화이트 침대패드입니다. 고무밴딩 방식입니다.',
+  },
+
+  /* ---- 사진 대기 중 (제품사진 폴더에 사진을 넣으면 추가) ---- */
+  { id: 'pillowcase', no: '5076009437', cat: 'pillow', name: '베개커버', fullName: '아그레망 벼개커버 베개커버 5070 4060', price: 20000, sale: 20000, sizes: ['50×70', '40×60'], shipping: '조건부 무료배송 · 기본 3,000원', registered: '2020-08-23', photos: [] },
+  // 라지킹 80수 침대패드(5076043353)는 판매중지(스마트스토어 '전시중지')라 제외 — 사장님 확인 2026-12-08
+];
+
+/* 진열 순서: 신상품 먼저, 그다음 이 배열 순서 */
+const ORDER = ['cotton-stripe', 'cotton-peach', 'tencel-cover', 'tencel-quilt', 'cotton-80', 'micro-duvet', 'micro-pillow', 'pad-8mm'];
+PRODUCTS.sort((a, b) => (ORDER.indexOf(a.id) + 1 || 99) - (ORDER.indexOf(b.id) + 1 || 99));
+
+/* 화면에 보일 제품만 */
+const VISIBLE = PRODUCTS.filter((p) => p.photos && p.photos.length);
+
+/* 등록 30일 이내 = NEW (2026-12-08 기준 계산이 아니라 오늘 날짜 기준) */
+function isNew(p) {
+  return (Date.now() - new Date(p.registered).getTime()) / 864e5 <= 30;
+}

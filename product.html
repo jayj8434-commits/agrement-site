@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제품 — 아그레망 AGREMENT</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main id="pd-root"></main>
+
+<script src="js/products.js"></script>
+<script src="js/site.js"></script>
+<script>
+  const p = VISIBLE.find((x) => x.id === qs('id')) || VISIBLE[0];
+  const catName = (CATEGORIES.find((c) => c.id === p.cat) || {}).name || '';
+  const buy = STORE.productUrl(p.no);
+  const offPct = p.price > p.sale ? Math.round((1 - p.sale / p.price) * 100) : 0;
+  document.title = `${p.name} — 아그레망 AGREMENT`;
+
+  const related = VISIBLE.filter((x) => x.id !== p.id);
+  /* [사이즈, 크기] 목록: sizeList가 있으면 그대로, 없으면 sizes + dims */
+  const sizeRows = p.sizeList || p.sizes.map((s) => [s, p.dims && p.dims[s]]);
+  /* 이불(커버·솜)은 표시 가격 = S 가격 (사장님 확인) */
+  const sBase = ['cover', 'filling'].includes(p.cat) && p.sizes.includes('S');
+
+  document.getElementById('pd-root').innerHTML = `
+  <section class="pd">
+    <div>
+      <div class="pd-gallery">
+        <div class="slides" id="slides">
+          ${p.photos.map((src, i) => `<img src="${src}" alt="${esc(p.name)} 사진 ${i + 1}" ${i ? 'loading="lazy"' : ''}>`).join('')}
+        </div>
+        <span class="pd-count" id="count">1 / ${p.photos.length}</span>
+        <div class="pd-arrows">
+          <button aria-label="이전 사진" data-dir="-1">←</button>
+          <button aria-label="다음 사진" data-dir="1">→</button>
+        </div>
+      </div>
+      <div class="thumbs" id="thumbs">
+        ${p.photos.map((src, i) => `<button class="${i ? '' : 'on'}" data-i="${i}" aria-label="사진 ${i + 1}"><img src="${src}" alt="" loading="lazy"></button>`).join('')}
+      </div>
+    </div>
+
+    <div class="pd-info"><div class="pd-sticky">
+      <div class="crumb"><a href="shop.html">제품</a> / <a href="shop.html?cat=${p.cat}">${catName}</a></div>
+      <h1>${esc(p.name)}</h1>
+      <div class="pd-price">${won(p.sale)}~${offPct ? `<s>${won(p.price)}</s><span class="off">${offPct}%</span>` : ''}</div>
+      <p class="pd-intro">${esc(p.intro || '')}</p>
+
+      <div class="pd-block">
+        <h3>사이즈</h3>
+        <div class="sizes">${sizeRows.map(([s, d]) => `<span>${s}${d ? `<small>${d}</small>` : ''}</span>`).join('')}</div>
+        ${sizeRows.some(([, d]) => d) ? `<p class="note">${p.dimsNote || '크기 (가로×세로, cm)'}</p>` : ''}
+        <p class="note">${sBase ? `표시 가격은 S 사이즈 기준입니다. ` : ''}사이즈별 가격과 색상은 구매 페이지에서 선택하실 수 있습니다.</p>
+        <p class="custom">원하시는 사이즈가 없으면 <b>맞춤 제작</b>해 드립니다. 공장에서 직접 만들기 때문에 가능합니다. <a class="u-link" href="tel:${COMPANY.tel}">${COMPANY.tel}</a></p>
+      </div>
+
+      ${p.addons ? `
+      <div class="pd-block">
+        <h3>추가 옵션</h3>
+        <div class="addons">${p.addons.map((a) => `<div><span>${a.name}</span><span>+${won(a.price)}</span></div><p class="note" style="margin-top:4px">${a.desc}</p>${a.warn ? `<p class="note warn">${a.warn}</p>` : ''}`).join('')}</div>
+      </div>` : ''}
+
+      <div class="pd-actions">
+        <a class="btn full" href="${buy}" target="_blank" rel="noopener">스마트스토어에서 구매하기 ↗</a>
+        <a class="btn ghost full" href="wholesale.html?item=${encodeURIComponent(p.name)}">대량 · 도매 문의</a>
+      </div>
+      <div class="pd-meta"><span>${p.shipping}</span><span>공장 직접 제작</span><span>사이즈 맞춤 가능</span></div>
+
+      <div class="acc">
+        <details open>
+          <summary>상세 정보</summary>
+          <div class="acc-body"><dl class="dl">
+            <dt>소재</dt><dd>${p.material || '-'}</dd>
+            <dt>사이즈</dt><dd>${sizeRows.map(([s, d]) => (d ? `${s} ${d}` : s)).join('<br>')}<br><small>그 외 사이즈 맞춤 제작 가능</small></dd>
+            <dt>제작</dt><dd>아그레망 공장 직접 제작</dd>
+            <dt>분류</dt><dd>${catName}</dd>
+            ${p.addons ? `<dt>추가 옵션</dt><dd>${p.addons.map((a) => `${a.name} +${won(a.price)}${a.warn ? `<br><small>${a.warn}</small>` : ''}`).join('<br>')}</dd>` : ''}
+            <dt>상품번호</dt><dd>${p.no}</dd>
+          </dl></div>
+        </details>
+        <details>
+          <summary>배송 · 교환 · 반품</summary>
+          <div class="acc-body"><dl class="dl">
+            <dt>배송비</dt><dd>${p.shipping}</dd>
+            <dt>반품 배송비</dt><dd>3,000원</dd>
+            <dt>교환 배송비</dt><dd>6,000원</dd>
+          </dl>
+          <p class="note">주문과 배송은 네이버 스마트스토어를 통해 진행됩니다.</p></div>
+        </details>
+        <details>
+          <summary>세탁 · 관리</summary>
+          <div class="acc-body"><p>제품에 붙은 세탁 라벨의 안내를 따라 주세요. 궁금한 점은 ${COMPANY.tel}로 문의해 주시면 안내해 드립니다.</p></div>
+        </details>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="quality">
+    <div class="fade"><strong>공장 직접 제작</strong><p>서울 공릉동 매장 아래 공장에서 40년 동안 이불을 직접 만들어 왔습니다.</p></div>
+    <div class="fade"><strong>사이즈 맞춤 가능</strong><p>침대와 매트리스에 맞춰 원하시는 크기로 만들어 드립니다.</p></div>
+    <div class="fade"><strong>산후조리원 50곳+</strong><p>전국 50곳 이상의 산후조리원에 직접 납품하는 침구입니다.</p></div>
+    <div class="fade"><strong>2대째 운영</strong><p>아버지에 이어 아들이 2대째 이불을 만들고 있습니다.</p></div>
+  </section>
+
+  ${related.length ? `
+  <section class="sec">
+    <div class="sec-hd"><h2>함께 보면 좋은 제품</h2><a class="u-link" href="shop.html">전체 보기</a></div>
+    <div class="grid">${related.map(card).join('')}</div>
+  </section>` : ''}
+  <div style="height:96px"></div>`;
+
+  /* 슬라이더 */
+  const slides = document.getElementById('slides');
+  const count = document.getElementById('count');
+  const thumbs = [...document.querySelectorAll('#thumbs button')];
+  const go = (i) => slides.scrollTo({ left: slides.clientWidth * i, behavior: 'smooth' });
+  const cur = () => Math.round(slides.scrollLeft / slides.clientWidth);
+  slides.addEventListener('scroll', () => {
+    const i = cur();
+    count.textContent = `${i + 1} / ${p.photos.length}`;
+    thumbs.forEach((t, k) => t.classList.toggle('on', k === i));
+  }, { passive: true });
+  thumbs.forEach((t) => t.addEventListener('click', () => go(+t.dataset.i)));
+  document.querySelectorAll('.pd-arrows button').forEach((b) => b.addEventListener('click', () => {
+    const n = p.photos.length;
+    go((cur() + +b.dataset.dir + n) % n);
+  }));
+
+  mount('shop');
+</script>
+</body>
+</html>

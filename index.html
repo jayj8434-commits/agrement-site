@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아그레망 AGREMENT — 자연 그대로의 순수함, 정직한 만듦새</title>
+<meta name="claude:search" content="침구 브랜드 아그레망의 홈페이지 시안. 이불커버, 차렵이불, 이불솜, 베개솜, 침대패드 제품을 사진 중심으로 보여주고 구매는 네이버 스마트스토어로 연결합니다. 흰 바탕에 얇은 글씨, 큰 세로 사진 타일의 미니멀한 쇼핑몰 형태입니다. 브랜드 이야기와 도매 문의 페이지가 있습니다.">
+<link rel="artifact-thumbnail" href="images/main-2.jpg">
+<meta name="description" content="40년 이불 공장이 직접 만드는 침구 브랜드 아그레망. 이불커버, 차렵이불, 호텔식 침구.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main>
+  <!-- ① 첫 화면: 세로 사진 2장 -->
+  <section class="tiles">
+    <a class="tile" href="shop.html?cat=cover">
+      <div class="tile-img"><img src="images/main-2.jpg" alt="개어 놓은 아그레망 이불 세 장"></div>
+      <div class="tile-cap"><span>이불커버 · 세트</span><em>보러 가기</em></div>
+    </a>
+    <a class="tile" href="product.html?id=tencel-cover">
+      <div class="tile-img"><img src="images/tencel-cover-6.jpg" alt="네이비 텐셀 이불커버를 씌운 침대"></div>
+      <div class="tile-cap"><span>텐셀 100% 워싱 이불커버</span><em>보러 가기</em></div>
+    </a>
+  </section>
+
+  <!-- ② 제품 줄 -->
+  <section class="sec">
+    <div class="sec-hd">
+      <h2>지금 만나는 아그레망</h2>
+      <div class="rail-btns">
+        <button id="rail-prev" aria-label="이전">←</button>
+        <button id="rail-next" aria-label="다음">→</button>
+        <a class="u-link" href="shop.html">전체 보기</a>
+      </div>
+    </div>
+    <div class="rail" id="home-grid"></div>
+  </section>
+
+  <!-- ③ 브랜드 한 문장 -->
+  <section class="statement fade">
+    <p class="big">자연 그대로의 순수함,<br>정직한 만듦새.</p>
+    <p class="small">40년 동안 이불을 만들어 온 공장이, 2대째 직접 운영합니다.<br>모든 제품을 공장에서 직접 만들고, 원하시는 사이즈로 맞춤 제작해 드립니다.</p>
+    <a class="u-link" href="about.html">브랜드 이야기</a>
+  </section>
+
+  <!-- ④ 소재 사진 타일 2장 -->
+  <section class="tiles keep">
+    <a class="tile fade" href="product.html?id=tencel-quilt">
+      <div class="tile-img"><img src="images/tencel-quilt-5.jpg" alt="베이지 텐셀 차렵이불의 스티치 디테일" loading="lazy"></div>
+      <div class="tile-cap"><span>텐셀 100% 콩섬유 차렵이불</span><em>보러 가기</em></div>
+    </a>
+    <a class="tile fade" href="product.html?id=cotton-peach">
+      <div class="tile-img"><img src="images/cotton-peach-1.jpg" alt="피치핑크 순면 이불을 덮은 아이" loading="lazy"></div>
+      <div class="tile-cap"><span>순면 워싱 이불커버 피치핑크</span><em>보러 가기</em></div>
+    </a>
+  </section>
+
+  <!-- ⑤ 매장 -->
+  <section class="sec">
+    <div class="split fade">
+      <img src="images/main-1.jpg" alt="비 오는 밤 공릉동 아그레망 매장 앞" loading="lazy">
+      <div class="split-txt">
+        <h2>공장 위의 매장</h2>
+        <p>지하에는 공장이, 1층부터 3층까지는 매장이 있습니다. 원단을 직접 만져 보고 고르실 수 있고, 침대에 맞는 사이즈로 맞춤 제작도 상담해 드립니다.</p>
+        <dl class="dl" id="hours"></dl>
+        <a class="u-link" href="about.html#store">오시는 길</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥ 도매 배너 -->
+  <section class="trade">
+    <div>
+      <h2>산후조리원 · 호텔 · 숙박업 도매</h2>
+      <p>전국 50곳 이상의 산후조리원에 직접 납품하고 있습니다.</p>
+    </div>
+    <a class="btn ghost" href="wholesale.html">도매 문의하기</a>
+  </section>
+</main>
+
+<script src="js/products.js"></script>
+<script src="js/site.js"></script>
+<script>
+  document.getElementById('home-grid').innerHTML =
+    VISIBLE.map(card).join('') +
+    `<a class="card store fade" href="${STORE.base}" target="_blank" rel="noopener">
+       <div class="card-img"><span>전체 제품은<br><span class="u-link">스마트스토어에서 ↗</span></span></div>
+     </a>`;
+  const rail = document.getElementById('home-grid');
+  const prev = document.getElementById('rail-prev'), next = document.getElementById('rail-next');
+  const step = () => rail.firstElementChild.getBoundingClientRect().width + 2;
+  const sync = () => {
+    prev.disabled = rail.scrollLeft < 4;
+    next.disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 4;
+  };
+  prev.onclick = () => rail.scrollBy({ left: -step(), behavior: 'smooth' });
+  next.onclick = () => rail.scrollBy({ left: step(), behavior: 'smooth' });
+  rail.addEventListener('scroll', sync, { passive: true });
+  addEventListener('resize', sync);
+  sync();
+  document.getElementById('hours').innerHTML =
+    COMPANY.hours.map(([d, t]) => `<dt>${d}</dt><dd>${t}</dd>`).join('');
+  mount('home');
+</script>
+</body>
+</html>
