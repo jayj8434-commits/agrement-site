@@ -131,7 +131,7 @@ const PRODUCTS = [
     sale: 130000,
     sizes: ['S', 'Q', 'LK'],
     dims: DUVET_DIMS,
-    shipping: '조건부 무료배송 · 기본 3,000원',
+    shipping: '7만원 이상 무료배송 · 미만 시 3,000원',
     registered: '2021-03-11',
     photos: [1, 2, 3, 4, 5].map((n) => `images/cotton-80-${n}.jpg`),
     hover: 'images/cotton-80-3.jpg',
@@ -148,7 +148,7 @@ const PRODUCTS = [
     sale: 120000,
     sizes: ['S', 'SS', 'Q', 'LK'],
     dims: DUVET_DIMS,
-    shipping: '조건부 무료배송 · 기본 3,000원',
+    shipping: '7만원 이상 무료배송 · 미만 시 3,000원',
     registered: '2021-09-02',
     photos: [1, 2, 3, 4, 5].map((n) => `images/micro-duvet-${n}.jpg`),
     hover: 'images/micro-duvet-3.jpg',
@@ -164,7 +164,7 @@ const PRODUCTS = [
     price: 20000,
     sale: 18000,
     sizes: ['50×70', '40×60'],
-    shipping: '조건부 무료배송 · 기본 3,000원',
+    shipping: '7만원 이상 무료배송 · 미만 시 3,000원',
     registered: '2020-12-31',
     photos: [1, 2, 3, 4, 5, 6].map((n) => `images/micro-pillow-${n}.jpg`),
     hover: 'images/micro-pillow-6.jpg',
@@ -185,7 +185,7 @@ const PRODUCTS = [
       ['K', '160×210'], ['K', '170×210'], ['K', '180×210'], ['K', '190×210'], ['K', '200×210'],
     ],
     dimsNote: '크기 (가로×세로, cm) · K는 가로 160~200cm 중 고르실 수 있습니다.',
-    shipping: '조건부 무료배송 · 기본 3,000원',
+    shipping: '7만원 이상 무료배송 · 미만 시 3,000원',
     registered: '2020-08-23',
     photos: [1, 2, 3, 4, 5].map((n) => `images/pad-8mm-${n}.jpg`),
     hover: 'images/pad-8mm-4.jpg',
@@ -193,7 +193,7 @@ const PRODUCTS = [
   },
 
   /* ---- 사진 대기 중 (제품사진 폴더에 사진을 넣으면 추가) ---- */
-  { id: 'pillowcase', no: '5076009437', cat: 'pillow', name: '베개커버', fullName: '아그레망 벼개커버 베개커버 5070 4060', price: 20000, sale: 20000, sizes: ['50×70', '40×60'], shipping: '조건부 무료배송 · 기본 3,000원', registered: '2020-08-23', photos: [] },
+  { id: 'pillowcase', no: '5076009437', cat: 'pillow', name: '베개커버', fullName: '아그레망 벼개커버 베개커버 5070 4060', price: 20000, sale: 20000, sizes: ['50×70', '40×60'], shipping: '7만원 이상 무료배송 · 미만 시 3,000원', registered: '2020-08-23', photos: [] },
   // 라지킹 80수 침대패드(5076043353)는 판매중지(스마트스토어 '전시중지')라 제외 — 사장님 확인 2026-12-08
 ];
 
