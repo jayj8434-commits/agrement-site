@@ -16,7 +16,6 @@
   const p = VISIBLE.find((x) => x.id === qs('id')) || VISIBLE[0];
   const catName = (CATEGORIES.find((c) => c.id === p.cat) || {}).name || '';
   const buy = STORE.productUrl(p.no);
-  const offPct = p.price > p.sale ? Math.round((1 - p.sale / p.price) * 100) : 0;
   document.title = `${p.name} — 아그레망 AGREMENT`;
 
   const related = VISIBLE.filter((x) => x.id !== p.id);
@@ -49,7 +48,7 @@
     <div class="pd-info"><div class="pd-sticky">
       <div class="crumb"><a href="shop.html">제품</a> / <a href="shop.html?cat=${p.cat}">${catName}</a></div>
       <h1>${esc(p.name)}</h1>
-      <div class="pd-price">${won(p.sale)}~${offPct ? `<s>${won(p.price)}</s><span class="off">${offPct}%</span>` : ''}</div>
+      <div class="pd-price">${won(p.sale)}~</div>
       <p class="pd-intro">${esc(p.intro || '')}</p>
 
       <div class="pd-block">

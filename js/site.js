@@ -96,11 +96,10 @@ function footer() {
 function card(p) {
   const badge = isNew(p) ? '<span class="badge">NEW</span>' : '';
   const alt = p.hover && p.hover !== p.photos[0] ? `<img class="alt" src="${p.hover}" alt="" loading="lazy">` : '';
-  const strike = p.price > p.sale ? `<s>${won(p.price)}</s>` : '';
   return `
   <a class="card fade" href="product.html?id=${p.id}">
     <div class="card-img">${badge}<img src="${p.photos[0]}" alt="${esc(p.name)}" loading="lazy">${alt}</div>
-    <div class="card-txt"><span class="nm">${esc(p.name)}</span><span class="pr">${won(p.sale)}~${strike}</span></div>
+    <div class="card-txt"><span class="nm">${esc(p.name)}</span><span class="pr">${won(p.sale)}~</span></div>
   </a>`;
 }
 
