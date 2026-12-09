@@ -22,7 +22,7 @@ const COMPANY = {
   chatUrl: 'https://open.kakao.com/o/sWUiDmjc',
   chatName: '카카오톡 오픈채팅',
   address: '서울 노원구 동일로173가길 68 1층',
-  subway: '태릉입구역(6·7호선) 1번 출구에서 걸어서 3분',
+  subway: '태릉입구역(6·7호선) 1번 출구에서 걸어서 5분',
   hours: [
     ['평일', '10:00 – 19:00'],
     ['토요일', '10:00 – 15:00'],
