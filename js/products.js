@@ -16,7 +16,7 @@ const COMPANY = {
   name: '아그레망',
   en: 'AGREMENT',
   slogan: '자연 그대로의 순수함, 정직한 만듦새.',
-  tel: '02-971-8434',
+  tel: '010-4540-8434',
   email: 'jay1450@naver.com',
   // 도매 상담 채팅 주소 (카카오톡 오픈채팅, 예: 'https://open.kakao.com/o/sXXXXXX'). 비어 있으면 전화 안내로 대체
   chatUrl: 'https://open.kakao.com/o/sWUiDmjc',
