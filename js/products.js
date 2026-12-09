@@ -36,7 +36,9 @@ const COMPANY = {
 const DUVET_DIMS = { S: '150×200', SS: '160×210', Q: '200×230', LK: '220×240' };
 
 /* 추가옵션 (스마트스토어와 동일) — 사장님 확인 2026-12-08: 이불커버(홑이불)에 솜부착 80,000원 */
-const ADDON_FILL = [{ name: '솜부착', price: 80000, desc: '홑이불(이불커버)에 솜을 부착해 드립니다.' }];
+const ADDON_FILL = [{ name: '솜부착', price: 80000, desc: '뒷판에 솜을 붙여 한 장으로 사계절 덮습니다. 지퍼는 그대로 있어, 겨울에는 이불솜을 따로 구매해 안에 더 넣어 쓸 수 있습니다.' }];
+/* 이불커버(홑이불) 끈 위치 맞춤 안내 — 상세페이지와 같은 문구 (2026-12-10) */
+const TIES_NOTE = '이불솜을 고정하는 끈 위치는 따로 연락 주시면 원하시는 위치에 모두 맞춰 달아 드립니다.';
 
 const CATEGORIES = [
   { id: 'cover', name: '이불 베개커버 세트' },
@@ -52,7 +54,8 @@ const PRODUCTS = [
     no: '10752367230',
     cat: 'cover',
     // 텐셀 홑이불만: 쌍침 두 줄 마감이 솜부착 시 없어짐 (사장님 확인 2026-12-08)
-    addons: [{ ...ADDON_FILL[0], warn: '텐셀 이불커버의 쌍침 두 줄 마감은 솜부착 시 없어집니다.' }],
+    addons: [{ ...ADDON_FILL[0], warn: '솜부착을 고르시면 가장자리 쌍침(두 줄 박음질) 마감이 없어집니다.' }],
+    ties: true,
     name: '텐셀 100% 워싱 이불 베개커버 세트',
     fullName: '아그레망 텐셀 100% 워싱 이불커버 베개커버 세트 사계절 호텔침구 싱글 슈퍼싱글 퀸 킹',
     material: '텐셀 100%',
@@ -75,6 +78,7 @@ const PRODUCTS = [
     no: '13893515653',
     cat: 'cover',
     addons: ADDON_FILL,
+    ties: true,
     name: '순면 60수 워싱면 이불 베개커버 세트 피치핑크',
     fullName: '아그레망 순면 60수 워싱면 피치 핑크 호텔 이불커버 베개커버 세트 싱글 슈퍼싱글 퀸 킹',
     material: '순면 60수 워싱면',
@@ -120,6 +124,7 @@ const PRODUCTS = [
     no: '13921035818',
     cat: 'cover',
     addons: ADDON_FILL,
+    ties: true,
     name: '순면 60수 워싱면 블루 스트라이프 이불 베개커버 세트',
     fullName: '아그레망 순면 60수 워싱면 블루 스트라이프 이불커버 베개커버 세트 싱글 슈퍼싱글 퀸 킹',
     material: '순면 60수 워싱면',
@@ -142,6 +147,7 @@ const PRODUCTS = [
     no: '5447615953',
     cat: 'cover',
     addons: ADDON_FILL,
+    ties: true,
     name: '순면 80수 사틴 이불 베개커버 세트',
     fullName: '아그레망 순면 80수 사틴 호텔침구 산후조리원 이불커버 베개커버 세트 싱글 슈퍼싱글 퀸 킹',
     material: '순면 80수 사틴',
