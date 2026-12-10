@@ -50,6 +50,31 @@ const CATEGORIES = [
 
 const PRODUCTS = [
   {
+    // 신상품 — 스마트스토어 캡처 확인 2026-12-11 (가격·옵션·무료배송)
+    id: 'jacquard-stripe',
+    no: '13940970754',
+    cat: 'cover',
+    addons: ADDON_FILL,
+    ties: true,
+    name: '순면 블랙 자카드 스트라이프 거즈면 이불 베개커버 세트',
+    fullName: '아그레망 순면 블랙 자카드 스트라이프 거즈면 이불커버 베개커버 세트 싱글 슈퍼싱글 퀸 킹',
+    material: '면 100% 거즈면 자카드',
+    price: 220000,
+    sale: 200000,
+    sizes: ['S', 'SS', 'Q', 'LK'],
+    // 스토어 옵션 캡처 (S 기준 + SS 2만 / Q 3만 / LK 5만, 2026-12-11)
+    sizePrices: { S: 200000, SS: 220000, Q: 230000, LK: 250000 },
+    setPillows: { S: 1, SS: 1, Q: 2, LK: 2 },
+    // 베개커버 사이즈·형태 선택, 추가 금액 없음 (사장님 확인 2026-12-10)
+    specs: [['베개커버', '50×70 · 40×60 사이즈와 지퍼형 · 자루형 선택, 추가 금액 없음']],
+    dims: DUVET_DIMS,
+    shipping: '무료배송',
+    registered: '2026-12-11',
+    photos: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `images/jacquard-cover-${n}.jpg`),
+    hover: 'images/jacquard-cover-2.jpg',
+    intro: '크림빛 거즈면에 블랙 줄과 실로 짠 자카드 줄을 넣은 이불 베개커버 세트입니다. 아그레망이 직접 디자인한 원단이라 아그레망에서만 만나실 수 있습니다.',
+  },
+  {
     id: 'tencel-cover',
     no: '10752367230',
     cat: 'cover',
@@ -234,11 +259,11 @@ const PRODUCTS = [
 ];
 
 /* 진열 순서: 신상품 먼저, 그다음 이 배열 순서 */
-const ORDER = ['cotton-stripe', 'cotton-peach', 'tencel-cover', 'tencel-quilt', 'cotton-80', 'micro-duvet', 'micro-pillow', 'pad-8mm'];
+const ORDER = ['jacquard-stripe', 'cotton-stripe', 'cotton-peach', 'tencel-cover', 'tencel-quilt', 'cotton-80', 'micro-duvet', 'micro-pillow', 'pad-8mm'];
 PRODUCTS.sort((a, b) => (ORDER.indexOf(a.id) + 1 || 99) - (ORDER.indexOf(b.id) + 1 || 99));
 
 /* 화면에 보일 제품만 */
-const VISIBLE = PRODUCTS.filter((p) => p.photos && p.photos.length);
+const VISIBLE = PRODUCTS.filter((p) => p.photos && p.photos.length && !p.pending);
 
 /* 등록 30일 이내 = NEW (2026-12-08 기준 계산이 아니라 오늘 날짜 기준) */
 function isNew(p) {
