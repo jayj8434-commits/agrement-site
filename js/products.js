@@ -254,12 +254,32 @@ const PRODUCTS = [
   },
 
   /* ---- 사진 대기 중 (제품사진 폴더에 사진을 넣으면 추가) ---- */
-  { id: 'pillowcase', no: '5076009437', cat: 'pillow', name: '베개커버', fullName: '아그레망 벼개커버 베개커버 5070 4060', price: 20000, sale: 20000, sizes: ['50×70', '40×60'], shipping: '5만원 이상 무료배송 · 미만 시 3,000원', registered: '2020-08-23', photos: [] },
+  {
+    // 신상품 — 신제품\워싱면_베개커버_그레이네이비 기획안·상세페이지 기준 (사장님 확인 2026-12-10)
+    // 기존 스토어 상품(5076009437)을 수정해서 올림 (기획안). ⚠ 새 상품번호면 no만 바꾸면 됨
+    id: 'pillowcase',
+    no: '5076009437',
+    cat: 'pillow',
+    name: '순면 60수 워싱면 지퍼 베개커버 라이트그레이 · 네이비',
+    fullName: '아그레망 순면 60수 워싱 지퍼 베개커버 50x70 40x60 라이트그레이 네이비',
+    material: '순면 100% (60수 워싱면)',
+    price: 20000,
+    sale: 18000, // 가장 낮은 가격 (40×60)
+    sizes: ['50×70', '40×60'],
+    // 판매가 20,000원 = 50×70, 40×60은 -2,000원 (기획안, 사장님 확인 12/10)
+    sizePrices: { '50×70': 20000, '40×60': 18000 },
+    specs: [['컬러', '라이트그레이 · 네이비'], ['형태', '지퍼형'], ['구성', '베개커버 1장 (베개솜 별도)']],
+    shipping: '5만원 이상 무료배송 · 미만 시 3,000원',
+    registered: '2026-12-11',
+    photos: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `images/pillowcase-${n}.jpg`),
+    hover: 'images/pillowcase-3.jpg',
+    intro: '피치핑크·블루 스트라이프 세트와 같은 순면 60수 워싱면으로 만든 지퍼 베개커버입니다. 미리 빨아 처음부터 부드럽고, 자연스러운 구김이 있습니다. 네이비는 처음 몇 번 세탁할 때 물이 빠질 수 있어 따로 세탁해 주세요.',
+  },
   // 라지킹 80수 침대패드(5076043353)는 판매중지(스마트스토어 '전시중지')라 제외 — 사장님 확인 2026-12-08
 ];
 
 /* 진열 순서: 신상품 먼저, 그다음 이 배열 순서 */
-const ORDER = ['jacquard-stripe', 'cotton-stripe', 'cotton-peach', 'tencel-cover', 'tencel-quilt', 'cotton-80', 'micro-duvet', 'micro-pillow', 'pad-8mm'];
+const ORDER = ['jacquard-stripe', 'pillowcase', 'cotton-stripe', 'cotton-peach', 'tencel-cover', 'tencel-quilt', 'cotton-80', 'micro-duvet', 'micro-pillow', 'pad-8mm'];
 PRODUCTS.sort((a, b) => (ORDER.indexOf(a.id) + 1 || 99) - (ORDER.indexOf(b.id) + 1 || 99));
 
 /* 화면에 보일 제품만 */
