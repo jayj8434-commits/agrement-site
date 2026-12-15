@@ -9,7 +9,7 @@
 const STORE = {
   // ⚠ 사장님 확인 필요: 상세페이지 스킬에 적힌 스토어 주소
   base: 'https://smartstore.naver.com/agrementj',
-  productUrl: (no) => `https://smartstore.naver.com/agrementj/products/${no}`,
+  productUrl: (no) => no ? `https://smartstore.naver.com/agrementj/products/${no}` : 'https://smartstore.naver.com/agrementj',
 };
 
 const COMPANY = {
@@ -73,6 +73,31 @@ const PRODUCTS = [
     photos: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `images/jacquard-cover-${n}.jpg`),
     hover: 'images/jacquard-cover-2.jpg',
     intro: '크림빛 거즈면에 블랙 줄과 실로 짠 자카드 줄을 넣은 이불 베개커버 세트입니다. 아그레망이 직접 디자인한 원단이라 아그레망에서만 만나실 수 있습니다.',
+  },
+  {
+    // 신상품 — 신제품\워싱면_카키스트라이프_이불커버세트 기획안 기준 (가격·옵션 사장님 확정 2026-12-15)
+    // ⚠ 스토어 상품번호 받으면 no에 넣기. 비어 있는 동안 구매하기 버튼은 스토어 첫 화면으로 연결됨
+    id: 'khaki-stripe',
+    no: '',
+    cat: 'cover',
+    addons: ADDON_FILL,
+    ties: true,
+    name: '순면 60수 워싱면 카키 스트라이프 이불 베개커버 세트',
+    fullName: '아그레망 순면 60수 워싱면 카키 스트라이프 이불커버 베개커버 세트 싱글 슈퍼싱글 퀸 킹',
+    material: '순면 60수 워싱면',
+    price: 110000,
+    sale: 110000,
+    sizes: ['S', 'SS', 'Q', 'LK'],
+    sizePrices: { S: 110000, SS: 120000, Q: 140000, LK: 160000 },
+    setPillows: { S: 1, SS: 1, Q: 2, LK: 2 },
+    // 파이핑 때문에 베개커버는 지퍼형만 (12/15)
+    specs: [['마감', '회색 파이핑'], ['베개커버', '지퍼형, 50×70 · 40×60 중 선택 (추가 금액 없음)']],
+    dims: DUVET_DIMS,
+    shipping: '무료배송', // 피치핑크 상품 복사 등록 기준
+    registered: '2026-12-15',
+    photos: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `images/khaki-stripe-${n}.jpg`),
+    hover: 'images/khaki-stripe-2.jpg',
+    intro: '아이보리 바탕에 은은한 카키 줄을 넣고 가장자리를 회색 파이핑으로 마감한 워싱면 이불 베개커버 세트입니다. 줄무늬와 파이핑 모두 아그레망이 직접 디자인해 아그레망에서만 만나실 수 있습니다.',
   },
   {
     id: 'tencel-cover',
@@ -279,7 +304,7 @@ const PRODUCTS = [
 ];
 
 /* 진열 순서: 신상품 먼저, 그다음 이 배열 순서 */
-const ORDER = ['jacquard-stripe', 'pillowcase', 'cotton-stripe', 'cotton-peach', 'tencel-cover', 'tencel-quilt', 'cotton-80', 'micro-duvet', 'micro-pillow', 'pad-8mm'];
+const ORDER = ['khaki-stripe', 'jacquard-stripe', 'pillowcase', 'cotton-stripe', 'cotton-peach', 'tencel-cover', 'tencel-quilt', 'cotton-80', 'micro-duvet', 'micro-pillow', 'pad-8mm'];
 PRODUCTS.sort((a, b) => (ORDER.indexOf(a.id) + 1 || 99) - (ORDER.indexOf(b.id) + 1 || 99));
 
 /* 화면에 보일 제품만 */
