@@ -76,16 +76,16 @@ const PRODUCTS = [
   },
   {
     // 신상품 — 신제품\워싱면_카키스트라이프_이불커버세트 기획안 기준 (가격·옵션 사장님 확정 2026-12-15)
-    // ⚠ 스토어 상품번호 받으면 no에 넣기. 비어 있는 동안 구매하기 버튼은 스토어 첫 화면으로 연결됨
+    // 스토어 캡처로 가격·옵션·무료배송 대조 완료 (2026-12-15)
     id: 'khaki-stripe',
-    no: '',
+    no: '13952593795',
     cat: 'cover',
     addons: ADDON_FILL,
     ties: true,
     name: '순면 60수 워싱면 카키 스트라이프 이불 베개커버 세트',
     fullName: '아그레망 순면 60수 워싱면 카키 스트라이프 이불커버 베개커버 세트 싱글 슈퍼싱글 퀸 킹',
     material: '순면 60수 워싱면',
-    price: 110000,
+    price: 130000,
     sale: 110000,
     sizes: ['S', 'SS', 'Q', 'LK'],
     sizePrices: { S: 110000, SS: 120000, Q: 140000, LK: 160000 },
@@ -93,7 +93,7 @@ const PRODUCTS = [
     // 파이핑 때문에 베개커버는 지퍼형만 (12/15)
     specs: [['마감', '회색 파이핑'], ['베개커버', '지퍼형, 50×70 · 40×60 중 선택 (추가 금액 없음)']],
     dims: DUVET_DIMS,
-    shipping: '무료배송', // 피치핑크 상품 복사 등록 기준
+    shipping: '무료배송',
     registered: '2026-12-15',
     photos: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `images/khaki-stripe-${n}.jpg`),
     hover: 'images/khaki-stripe-2.jpg',
