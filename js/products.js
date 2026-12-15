@@ -44,7 +44,7 @@ const CATEGORIES = [
   { id: 'cover', name: '이불 베개커버 세트' },
   { id: 'quilt', name: '차렵이불' },
   { id: 'filling', name: '이불솜 · 베개솜' },
-  { id: 'pad', name: '침대패드' },
+  { id: 'pad', name: '침대패드 · 토퍼패드' },
   { id: 'pillow', name: '베개커버' },
 ];
 
@@ -98,6 +98,36 @@ const PRODUCTS = [
     photos: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `images/khaki-stripe-${n}.jpg`),
     hover: 'images/khaki-stripe-2.jpg',
     intro: '아이보리 바탕에 은은한 카키 줄을 넣고 가장자리를 회색 파이핑으로 마감한 워싱면 이불 베개커버 세트입니다. 줄무늬와 파이핑 모두 아그레망이 직접 디자인해 아그레망에서만 만나실 수 있습니다.',
+  },
+  {
+    // 신상품 — 신제품/워싱면_토퍼패드_그레이네이비 기획안 기준 (가격·충전재 사장님 확정 2026-12-15)
+    // 스토어는 상품 2개로 나뉨 → 사이트는 한 페이지, 묶음(stores)마다 구매 버튼 (사장님 결정 2026-12-15)
+    // ⚠ 스토어 상품번호 받으면 stores의 no에 넣기. 비어 있으면 스토어 첫 화면으로 연결됨
+    id: 'topper-pad',
+    cat: 'pad',
+    name: '순면 60수 워싱면 토퍼패드 라이트그레이 · 네이비',
+    fullName: '아그레망 순면 60수 워싱 토퍼패드 6oz 누빔 고무밴딩',
+    material: '겉감 순면 60수 워싱면 · 충전재 저데니아 6oz',
+    price: 80000,
+    sale: 80000,
+    sizes: [],
+    stores: [
+      { no: '', label: '싱글 · 슈퍼싱글 · 퀸', range: '가로 100 · 110 · 150cm', sizeList: [['100×210', '', 80000], ['110×210', '', 90000], ['150×210', '', 110000]] },
+      { no: '', label: '킹 · 라지킹 · 패밀리', range: '가로 160 ~ 200cm', sizeList: [['160×210', '', 130000], ['170×210', '', 140000], ['180×210', '', 150000], ['190×210', '', 160000], ['200×210', '', 170000]] },
+    ],
+    sizeNote: '크기 (가로×세로, cm) · 세탁·건조를 여러 번 하면 조금 줄어들 수 있어, 매트리스보다 한 단계 큰 사이즈를 추천합니다. (예: 150 매트리스 → 160)',
+    specs: [['컬러', '라이트그레이 · 네이비'], ['고정', '모서리 4곳 고무밴딩 (매트리스 높이 40cm까지)'], ['사용', '양면 사용 가능']],
+    care: [
+      '세탁기에 통째로 넣어 물세탁할 수 있습니다. 크기에 맞는 넉넉한 세탁기를 써 주세요.',
+      '밝은 색 제품에는 형광증백제가 든 세제를 쓰지 마세요.',
+      '네이비는 처음 몇 번 세탁할 때 물이 빠질 수 있으니 따로 세탁해 주세요.',
+      '건조기는 낮은 온도 또는 이불 건조 코스로 돌리고, 속까지 완전히 말린 뒤 사용해 주세요.',
+    ],
+    shipping: '무료배송', // 모든 사이즈가 5만원 이상이라 기존 배송 기준으로 무료
+    registered: '2026-12-15',
+    photos: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `images/topper-${n}.jpg`),
+    hover: 'images/topper-2.jpg',
+    intro: '무겁고 빨기 어려운 토퍼 대신, 가볍게 깔고 이불처럼 통째로 세탁하는 토퍼패드입니다. 베개커버와 같은 순면 60수 워싱면에 6oz 솜을 사각으로 누볐습니다.',
   },
   {
     id: 'tencel-cover',
@@ -304,7 +334,7 @@ const PRODUCTS = [
 ];
 
 /* 진열 순서: 신상품 먼저, 그다음 이 배열 순서 */
-const ORDER = ['khaki-stripe', 'jacquard-stripe', 'pillowcase', 'cotton-stripe', 'cotton-peach', 'tencel-cover', 'tencel-quilt', 'cotton-80', 'micro-duvet', 'micro-pillow', 'pad-8mm'];
+const ORDER = ['khaki-stripe', 'topper-pad', 'jacquard-stripe', 'pillowcase', 'cotton-stripe', 'cotton-peach', 'tencel-cover', 'tencel-quilt', 'cotton-80', 'micro-duvet', 'micro-pillow', 'pad-8mm'];
 PRODUCTS.sort((a, b) => (ORDER.indexOf(a.id) + 1 || 99) - (ORDER.indexOf(b.id) + 1 || 99));
 
 /* 화면에 보일 제품만 */
