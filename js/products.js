@@ -50,6 +50,37 @@ const CATEGORIES = [
 
 const PRODUCTS = [
   {
+    // 신상품 — 신제품/이중거즈_진스트라이프_이불 기획안 기준 (가격·소재·옵션 사장님 확정 2026-12-16)
+    // 스토어 주소 사장님 전달 (2026-12-16)
+    id: 'denim-stripe',
+    no: '13955248902',
+    cat: 'cover',
+    addons: ADDON_FILL,
+    ties: true,
+    name: '순면 이중거즈 데님 블루 스트라이프 이불 베개커버 세트',
+    fullName: '아그레망 순면 이중거즈 데님 블루 스트라이프 이불커버 베개커버 세트 싱글 슈퍼싱글 퀸 킹',
+    material: '순면 100% 이중거즈',
+    price: 90000,
+    sale: 90000,
+    sizes: ['S', 'SS', 'Q', 'LK'],
+    sizePrices: { S: 90000, SS: 100000, Q: 120000, LK: 150000 },
+    setPillows: { S: 1, SS: 1, Q: 2, LK: 2 },
+    specs: [['베개커버', '50×70 · 40×60 사이즈와 지퍼형 · 자루형 선택, 추가 금액 없음']],
+    care: [
+      '지퍼를 채우고 뒤집어 세탁망에 넣고, 단독으로 세탁해 주세요.',
+      '찬물이나 30℃ 이하 물에 중성세제로, 울·섬세 코스로 세탁하고 탈수는 짧게 해 주세요.',
+      '표백제·형광증백제·섬유유연제는 쓰지 마세요.',
+      '진한 색이라 처음 몇 번은 물이 빠질 수 있습니다.',
+      '가볍게 털어 모양을 잡은 뒤 바람이 통하는 그늘에서 말려 주세요. 건조기는 줄어들 수 있으니 되도록 피해 주세요.',
+    ],
+    dims: DUVET_DIMS,
+    shipping: '무료배송',
+    registered: '2026-12-16',
+    photos: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `images/denim-stripe-${n}.jpg`),
+    hover: 'images/denim-stripe-2.jpg',
+    intro: '데님을 닮은 블루 바탕에 흰 줄을 넣은 이불 베개커버 세트입니다. 얇은 순면 거즈를 두 겹으로 겹친 이중거즈라 부드럽게 감기고, 자연스러운 주름이 있습니다.',
+  },
+  {
     // 신상품 — 스마트스토어 캡처 확인 2026-12-11 (가격·옵션·무료배송)
     id: 'jacquard-stripe',
     no: '13940970754',
@@ -334,7 +365,7 @@ const PRODUCTS = [
 ];
 
 /* 진열 순서: 신상품 먼저, 그다음 이 배열 순서 */
-const ORDER = ['khaki-stripe', 'topper-pad', 'jacquard-stripe', 'pillowcase', 'cotton-stripe', 'cotton-peach', 'tencel-cover', 'tencel-quilt', 'cotton-80', 'micro-duvet', 'micro-pillow', 'pad-8mm'];
+const ORDER = ['denim-stripe', 'khaki-stripe', 'topper-pad', 'jacquard-stripe', 'pillowcase', 'cotton-stripe', 'cotton-peach', 'tencel-cover', 'tencel-quilt', 'cotton-80', 'micro-duvet', 'micro-pillow', 'pad-8mm'];
 PRODUCTS.sort((a, b) => (ORDER.indexOf(a.id) + 1 || 99) - (ORDER.indexOf(b.id) + 1 || 99));
 
 /* 화면에 보일 제품만 */
